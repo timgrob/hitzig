@@ -90,10 +90,6 @@ export function BookingFrom({ rooms }: { rooms: Room[] }) {
             return;
         }
 
-        console.log("CheckIn date: ", checkIn)
-        console.log("CheckOut date: ", checkOut)
-        console.log(`CheckIn ${checkIn} -> CheckOut ${checkOut}`)
-
         try {
             const res = await fetch("/api/bookings", {
                 method: "POST",
