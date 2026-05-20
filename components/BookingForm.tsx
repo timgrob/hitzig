@@ -33,8 +33,7 @@ export function BookingFrom({ rooms }: { rooms: Room[] }) {
 
     const today = new Date();
     today.setHours(0, 0, 0, 0);
-    const endOfYear = new Date(today.getFullYear(), 11, 31)
-    const endDate = new Date(today.getFullYear() + 1, 0, 4);
+    const endDate = new Date(today.getUTCFullYear(), today.getMonth() + 3, 1);
 
     // Close dropdowns when clicking outside
     useEffect(() => {
