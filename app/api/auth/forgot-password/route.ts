@@ -48,7 +48,16 @@ export async function POST(request: NextRequest) {
     await sendPasswordResetEmail(user.email, resetLink);
 
     return NextResponse.json(genericMessage, { status: 200 });
-  } catch {
-    return NextResponse.json({ error: "Internal server error" }, { status: 500 });
+  } catch (error) {
+    console.log("FORGOT PASSWORD ERROR:", error)
+    return NextResponse.json(
+      { 
+        error: 
+          error instanceof Error 
+          ? error.message 
+          : "Internal server error" 
+      }, 
+      { status: 500 }
+    );
   }
 }
