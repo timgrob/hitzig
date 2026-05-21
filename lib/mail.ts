@@ -26,7 +26,7 @@ export async function sendPasswordResetEmail(to: string, resetLink: string) {
   const transporter = nodemailer.createTransport({
     host: config.host,
     port: config.port,
-    secure: config.port === 587,
+    secure: config.port === 465,
     auth: {
       user: config.user,
       pass: config.pass,
