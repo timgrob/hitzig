@@ -42,7 +42,7 @@ export default function ForgotPasswordPage() {
     <div className="min-h-screen flex items-center justify-center bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-md w-full space-y-8">
         <div>
-          <h1 className="mt-6 text-center text-3xl font-extrabold text-teal-950">Forgot password</h1>
+          <h1 className="mt-6 text-center text-3xl font-extrabold text-[#2D5774]">Forgot password</h1>
           <p className="mt-2 text-center text-sm text-gray-600">
             Enter your email and we will send you a password reset link.
           </p>
@@ -60,7 +60,7 @@ export default function ForgotPasswordPage() {
               required
               value={email}
               onChange={(event) => setEmail(event.target.value)}
-              className="appearance-none rounded-md relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-hidden focus:ring-teal-900 focus:border-teal-900 sm:text-sm"
+              className="appearance-none rounded-md relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-hidden focus:ring-gray-900 focus:border-gray-900 sm:text-sm"
               placeholder="Email address"
             />
           </div>
@@ -72,7 +72,7 @@ export default function ForgotPasswordPage() {
             <button
               type="submit"
               disabled={loading}
-              className="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-teal-950 hover:bg-teal-900 focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-teal-900 disabled:opacity-60"
+              className="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-[#2D5774] hover:bg-[#3B6D90] focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-[#3B6D90]"
             >
               {loading ? "Sending..." : "Send reset link"}
             </button>
@@ -80,7 +80,7 @@ export default function ForgotPasswordPage() {
         </form>
 
         <div className="text-center">
-          <Link href="/login" className="text-teal-900 hover:underline">
+          <Link href="/login" className="text-[#2D5774] hover:underline">
             Back to sign in
           </Link>
         </div>
