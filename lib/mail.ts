@@ -33,11 +33,14 @@ export async function sendPasswordResetEmail(to: string, resetLink: string) {
     },
   });
 
-  await transporter.sendMail({
+  const info = await transporter.sendMail({
     from: config.from,
     to,
     subject: "Reset your password",
     text: `You requested a password reset.\n\nOpen this link to set a new password:\n${resetLink}\n\nThis link expires in 30 minutes.\n\nIf you did not request this, you can ignore this email.`,
     html: `<p>You requested a password reset.</p><p><a href="${resetLink}">Open this link to set a new password</a></p><p>This link expires in 30 minutes.</p><p>If you did not request this, you can ignore this email.</p>`,
   });
+
+  // Helps to trace a missing email with the mail provider.
+  console.log("Password reset: mail server answered", info.response, info.messageId);
 }
