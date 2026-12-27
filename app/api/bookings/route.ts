@@ -4,7 +4,7 @@ import { authOptions } from "@/lib/auth";
 import { notifyClients } from "@/app/api/bookings/stream/route";
 import prisma from "@/lib/prisma";
 import { bookingSelect } from "@/lib/bookings";
-import { LAST_BOOKABLE_DAY } from "@/lib/bookingWindow";
+import { getLastBookableDay } from "@/lib/bookingWindow";
 import { canUserAccessRoom } from "@/lib/rooms";
 
 export async function GET() {
@@ -43,9 +43,11 @@ export async function POST(request: NextRequest) {
             return NextResponse.json({ error: "Missing fields" }, { status: 400 });
         }
 
-        if (new Date(checkOut) > new Date(LAST_BOOKABLE_DAY)) {
+        const lastBookableDay = getLastBookableDay();
+
+        if (new Date(checkOut) > new Date(lastBookableDay)) {
             return NextResponse.json(
-                { error: `Bookings are open until ${LAST_BOOKABLE_DAY}` },
+                { error: `Bookings are open until ${lastBookableDay}` },
                 { status: 400 }
             );
         }
