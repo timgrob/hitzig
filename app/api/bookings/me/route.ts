@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import prisma from "@/lib/prisma";
+import { bookingSelect } from "@/lib/bookings";
 
 export async function GET(request: NextRequest) {
     try {
@@ -13,7 +14,7 @@ export async function GET(request: NextRequest) {
 
         const bookings = await prisma.booking.findMany({
             where: { userId: session.user.id },
-            include: { room: true, user: true },
+            select: bookingSelect,
             orderBy: { checkIn: "asc" },
         });
 

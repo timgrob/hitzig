@@ -5,6 +5,7 @@ import { Booking } from "@/types/booking"
 import { Header } from "@/components/Header";
 import { BookingsPageClient } from "@/components/BookingsPageClient";
 import prisma from "@/lib/prisma";
+import { bookingSelect } from "@/lib/bookings";
 
 export default async function BookingPage() {
     const session = await getServerSession(authOptions);
@@ -15,7 +16,7 @@ export default async function BookingPage() {
 
     const myBookings: Booking[] = await prisma.booking.findMany({
         where: { userId: session.user.id },
-        include: { room: true, user: true },
+        select: bookingSelect,
         orderBy: { checkIn: "asc" },
     });
 

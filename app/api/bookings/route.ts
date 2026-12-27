@@ -3,6 +3,7 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { notifyClients } from "@/app/api/bookings/stream/route";
 import prisma from "@/lib/prisma";
+import { bookingSelect } from "@/lib/bookings";
 import { canUserAccessRoom } from "@/lib/rooms";
 
 export async function GET() {
@@ -14,7 +15,7 @@ export async function GET() {
         }
 
         const bookings = await prisma.booking.findMany({
-            include: { room: true, user: true },
+            select: bookingSelect,
             orderBy: { checkIn: "asc" },
         })
 

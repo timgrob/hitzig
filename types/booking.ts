@@ -8,10 +8,7 @@ export interface Booking {
         color?: string | null,
     };
     user: {
-        id: string
-        email: string;
         firstName?: string | null;
-        lastName?: string | null;
     };
 };
 
@@ -26,9 +23,6 @@ export interface BookingSerialized {
         color?: string | null,
     };
     user: {
-        id: string
-        email: string;
         firstName?: string | null;
-        lastName?: string | null;
     };
 };
