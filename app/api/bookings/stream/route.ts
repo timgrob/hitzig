@@ -5,17 +5,25 @@ const clients = new Set<ReadableStreamDefaultController>();
 // Call this from your POST route after creating a booking
 export async function notifyClients() {
     clients.forEach((client) => {
-        client.enqueue("data: refresh\n\n");
+        try {
+            client.enqueue("data: refresh\n\n");
+        } catch {
+            // Connection is gone. The booking is already saved, so don't fail the request.
+            clients.delete(client);
+        }
     });
 }
 
 export async function GET() {
+    let client: ReadableStreamDefaultController;
+
     const stream = new ReadableStream({
         start(controller) {
-            clients.add(controller);
+            client = controller;
+            clients.add(client);
         },
-        cancel(controller) {
-            clients.delete(controller);
+        cancel() {
+            clients.delete(client);
         },
     });
 
