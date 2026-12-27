@@ -7,6 +7,7 @@ import { useSWRConfig } from "swr";
 import { Room } from "@/types/room";
 import { Message } from "@/types/message";
 import { isFutureDate } from "@/lib/utils";
+import { LAST_BOOKABLE_DAY } from "@/lib/bookingWindow";
 import { MessageBanner } from "@/components/MessageBanner";
 
 const LOCALE = "sv-SE"
@@ -28,12 +29,9 @@ export function BookingFrom({ rooms }: { rooms: Room[] }) {
     const roomRef = useRef<HTMLDivElement>(null);
     const dateRef = useRef<HTMLDivElement>(null);
 
-    const threeMonthsFromNow = new Date();
-    threeMonthsFromNow.setMonth(threeMonthsFromNow.getMonth() + 3);
-
     const today = new Date();
     today.setHours(0, 0, 0, 0);
-    const endDate = new Date(today.getFullYear(), today.getMonth() + 4, 1);
+    const lastBookableDate = new Date(`${LAST_BOOKABLE_DAY}T00:00:00`); // local midnight
 
     // Close dropdowns when clicking outside
     useEffect(() => {
@@ -202,7 +200,7 @@ export function BookingFrom({ rooms }: { rooms: Room[] }) {
                                     selectsRange
                                     inline
                                     minDate={today}
-                                    maxDate={endDate}
+                                    maxDate={lastBookableDate}
                                     monthsShown={1}
                                     calendarStartDay={1}
                                 />
