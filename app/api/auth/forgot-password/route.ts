@@ -18,10 +18,10 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Email is required" }, { status: 400 });
     }
 
-    const user = await prisma.user.findUnique({
-      where: { email: normalizedEmail },
-      select: { id: true, email: true },
-    });
+    // Stored emails can contain capitals, so compare in lower case.
+    const [user] = await prisma.$queryRaw<{ id: string; email: string }[]>`
+      SELECT "id", "email" FROM "User" WHERE lower("email") = ${normalizedEmail} LIMIT 1
+    `;
 
     // Always return the same message to prevent email enumeration.
     const genericMessage = {
@@ -29,6 +29,7 @@ export async function POST(request: NextRequest) {
     };
 
     if (!user) {
+      console.log("Password reset: no account for the requested email");
       return NextResponse.json(genericMessage, { status: 200 });
     }
 
