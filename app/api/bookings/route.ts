@@ -3,6 +3,8 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { notifyClients } from "@/app/api/bookings/stream/route";
 import prisma from "@/lib/prisma";
+import { bookingSelect } from "@/lib/bookings";
+import { LAST_BOOKABLE_DAY } from "@/lib/bookingWindow";
 import { canUserAccessRoom } from "@/lib/rooms";
 
 export async function GET() {
@@ -14,7 +16,7 @@ export async function GET() {
         }
 
         const bookings = await prisma.booking.findMany({
-            include: { room: true, user: true },
+            select: bookingSelect,
             orderBy: { checkIn: "asc" },
         })
 
@@ -39,6 +41,13 @@ export async function POST(request: NextRequest) {
 
         if (!roomId || !checkIn || !checkOut) {
             return NextResponse.json({ error: "Missing fields" }, { status: 400 });
+        }
+
+        if (new Date(checkOut) > new Date(LAST_BOOKABLE_DAY)) {
+            return NextResponse.json(
+                { error: `Bookings are open until ${LAST_BOOKABLE_DAY}` },
+                { status: 400 }
+            );
         }
 
         const user = await prisma.user.findUnique({

@@ -47,7 +47,6 @@ export const authOptions = {
   callbacks: {
     async jwt({ token, user }) {
       if (user) {
-        console.log("user at login:", user);  // ← check if firstName/lastName are here
         token.id = user.id;
         token.firstName = user.firstName;
         token.lastName = user.lastName;

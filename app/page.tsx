@@ -5,6 +5,7 @@ import { Header } from "@/components/Header";
 import { BookingFrom } from "@/components/BookingForm";
 import { BookingCalendar } from "@/components/BookingCalendar";
 import prisma from "@/lib/prisma";
+import { bookingSelect } from "@/lib/bookings";
 import { getVisibleRoomsForUser } from "@/lib/rooms";
 
 export default async function HomePage() {
@@ -25,7 +26,7 @@ export default async function HomePage() {
   const rooms = await getVisibleRoomsForUser(user);
 
   const bookings = await prisma.booking.findMany({
-    include: { room: true, user: true },
+    select: bookingSelect,
     orderBy: { checkIn: "asc" },
   })
 
